@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b6bcb">
-<meta name="description" content="SOS INFORMATIQUE BOBO — assistance informatique pour particuliers et entreprises.">
+<meta name="description" content="SOS INFORMATIQUE BOBO : assistance, dépannage et maintenance informatique pour particuliers et entreprises à Bobo-Dioulasso et à distance.">
 <link rel="manifest" href="manifest.webmanifest">
 <title>SOS INFORMATIQUE BOBO</title>
 <style>
@@ -83,39 +83,39 @@ footer{background:var(--navy);color:#d8e6f5;padding:30px 18px;text-align:center;
 <header>
 <nav><div class="brand">🛠️ SOS INFORMATIQUE BOBO</div><div class="nav-actions"><a href="#services">Services</a><a href="#demande">Demander</a><a href="#contact">Contact</a><button class="btn light install-btn" id="installAppBtn" type="button">Installer l'application</button></div></nav>
 <div class="hero">
-<h1>Votre informatique, notre priorité.</h1>
-<p>Assistance, dépannage et accompagnement informatique pour les particuliers et les entreprises à Bobo-Dioulasso et à distance.</p>
-<a class="btn light" href="#demande">Demander une assistance</a>
+<h1>Votre problème informatique, notre priorité.</h1>
+<p>Un ordinateur en panne, un logiciel qui ne fonctionne plus ou un réseau à configurer ? Nous vous accompagnons avec des solutions adaptées, à Bobo-Dioulasso et à distance.</p>
+<a class="btn light" href="#demande">Décrire mon problème</a>
 </div>
 </header>
 <main>
 <section id="services">
-<div class="section-head"><div><h2>Nos services</h2><div class="muted">Choisissez une prestation ou demandez un devis personnalisé.</div></div></div>
+<div class="section-head"><div><h2>Nos services</h2><div class="muted">Découvrez nos solutions pour dépanner, entretenir et améliorer vos équipements informatiques. Un besoin particulier ? Demandez un devis.</div></div></div>
 <div class="grid" id="serviceGrid"></div>
 </section>
 <section id="demande" class="panel">
-<h2>Faire une demande</h2>
-<p class="muted">Décrivez votre besoin en quelques instants.</p>
-<div class="notice">Pour une assistance à distance, n'installez AnyDesk que lorsque notre technicien vous le demande. Ne communiquez jamais un code d'accès à un inconnu.</div>
+<h2>Parlons de votre besoin</h2>
+<p class="muted">Indiquez-nous ce qui ne fonctionne pas ou le service que vous recherchez. Nous recevrons votre demande sur WhatsApp.</p>
+<div class="notice"><strong>Conseil de sécurité :</strong> pour une assistance à distance, attendez les instructions de notre technicien avant d’installer AnyDesk ou de communiquer un code de connexion. Ne partagez jamais ces informations avec une personne dont vous n’avez pas vérifié l’identité.</div>
 <form id="requestForm">
-<div><label for="requestType">Type de demande</label><select id="requestType" required><option value="Assistance">Demande d'assistance</option><option value="Devis">Demande de devis</option></select></div>
-<div><label for="service">Service concerné</label><select id="service" required></select></div>
-<div><label for="name">Nom et prénom</label><input id="name" required autocomplete="name"></div>
-<div><label for="phone">Téléphone / WhatsApp</label><input id="phone" required type="tel" autocomplete="tel"></div>
+<div><label for="requestType">Comment pouvons-nous vous aider ?</label><select id="requestType" required><option value="Assistance">Demande d'assistance</option><option value="Devis">Demande de devis</option></select></div>
+<div><label for="service">Prestation souhaitée</label><select id="service" required></select></div>
+<div><label for="name">Votre nom et prénom</label><input id="name" required autocomplete="name"></div>
+<div><label for="phone">Votre numéro de téléphone / WhatsApp</label><input id="phone" required type="tel" autocomplete="tel"></div>
 <div class="full"><label for="audience">Vous êtes</label><select id="audience"><option>Particulier</option><option>Entreprise</option></select></div>
-<div class="full"><label for="description">Description du besoin</label><textarea id="description" required placeholder="Décrivez le problème ou la prestation souhaitée…"></textarea></div>
-<div class="full"><button class="btn" type="submit">Envoyer la demande</button></div>
+<div class="full"><label for="description">Expliquez-nous votre problème ou votre besoin</label><textarea id="description" required placeholder="Ex. : Mon ordinateur est lent, je n’arrive plus à me connecter au Wi-Fi, je souhaite installer une imprimante…" ></textarea></div>
+<div class="full"><button class="btn" type="submit">Continuer sur WhatsApp</button></div>
 </form>
 <p id="formMessage" role="status"></p>
 </section>
 <section class="panel" id="contact">
-<h2>Assistance à distance avec AnyDesk</h2>
-<p class="muted">Le technicien vous guidera avant toute connexion. Téléchargez AnyDesk uniquement depuis son site officiel.</p>
+<h2>Besoin d’une assistance à distance ?</h2>
+<p class="muted">Si votre problème peut être résolu à distance, notre technicien vous expliquera les étapes à suivre. AnyDesk ne doit être utilisé que sur sa demande et pendant votre assistance.</p>
 <div class="actions" id="contactActions"></div>
- <a class="btn outline" href="https://anydesk.com/fr/downloads" target="_blank" rel="noopener">Télécharger AnyDesk</a>
+ <a class="btn outline" href="https://anydesk.com/fr/downloads" target="_blank" rel="noopener">Télécharger AnyDesk depuis le site officiel</a>
 </section>
 </main>
-<footer><strong>SOS INFORMATIQUE BOBO</strong><br>Assistance informatique — Particuliers et entreprises</footer>
+<footer><strong>SOS INFORMATIQUE BOBO</strong><br>Dépannage • Maintenance • Réseaux • Assistance à distance<br>Au service des particuliers et des entreprises</footer>
 <script id="sos-data" type="application/json">{
  "version": 1,
  "updated": "2026-12-03T18:29:51.894Z",
@@ -201,7 +201,7 @@ document.querySelector("#requestForm").addEventListener("submit",e=>{
  const item={type:document.querySelector("#requestType").value,service:serviceSelect.value,name:document.querySelector("#name").value.trim(),phone:document.querySelector("#phone").value.trim(),audience:document.querySelector("#audience").value,description:document.querySelector("#description").value.trim(),date:new Date().toLocaleString("fr-FR")};
  const message="Bonjour SOS INFORMATIQUE BOBO,\n\nType : "+item.type+"\nService : "+item.service+"\nNom : "+item.name+"\nTéléphone : "+item.phone+"\nProfil : "+item.audience+"\nDescription : "+item.description+"\nDate : "+item.date;
  waOpen(message);
- document.querySelector("#formMessage").textContent="WhatsApp va s'ouvrir avec votre demande. Vérifiez le message puis appuyez sur Envoyer.";
+ document.querySelector("#formMessage").textContent="Votre demande est prête dans WhatsApp. Vérifiez les informations, puis appuyez sur Envoyer pour nous la transmettre.";
 });
 const contactActions=document.querySelector("#contactActions");
 if(contactActions){
