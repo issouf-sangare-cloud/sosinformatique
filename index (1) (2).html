@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6bcb">
+<meta name="description" content="SOS INFORMATIQUE BOBO — assistance informatique pour particuliers et entreprises.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SOS INFORMATIQUE BOBO</title>
+<style>
+:root{
+  --blue:#0969c7;--blue-dark:#0756a5;--navy:#10243a;--bg:#f3f6fb;
+  --surface:#fff;--ink:#172b40;--muted:#64758a;--line:#dce5ef;
+  --soft-blue:#eaf3ff;--green:#16845b;--shadow:0 10px 28px rgba(16,36,58,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(125deg,#092e50 0%,#0b5eaa 58%,#0b73d1 100%);color:#fff;padding:18px clamp(16px,5vw,56px) 0}
+nav{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.08rem;font-weight:850;letter-spacing:.2px;white-space:nowrap}
+.nav-actions{display:flex;align-items:center;gap:clamp(8px,1.5vw,18px);flex-wrap:wrap}
+nav a{color:#f1f7ff;text-decoration:none;font-weight:650;font-size:.94rem}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{max-width:1160px;margin:0 auto;padding:clamp(42px,7vw,78px) 0 clamp(48px,7vw,76px)}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px;max-width:760px}
+.hero p{max-width:650px;color:#e3efff;font-size:clamp(1rem,2vw,1.15rem);margin:0 0 25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:12px 17px;font-weight:750;text-decoration:none;cursor:pointer;background:var(--blue);color:#fff;min-height:46px;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px);box-shadow:0 7px 16px rgba(9,105,199,.18)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f6c453;outline-offset:3px}
+.btn.light{background:#fff;color:var(--blue);border-color:#fff}.btn.light:hover{background:#f0f6ff}
+.btn.outline{background:#fff;border-color:#b8cee3;color:var(--blue)}.btn.outline:hover{border-color:var(--blue);background:#f3f8ff}
+.install-btn{padding:9px 13px;min-height:40px;font-size:.9rem}
+main{max-width:1160px;margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px,3vw,28px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h2{margin:0 0 7px;font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.025em;line-height:1.2}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin:22px 0 42px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.5vw,24px);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:250px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 15px 34px rgba(16,36,58,.11);border-color:#c4d7eb}
+.card h3{margin:3px 0 8px;font-size:1.12rem;line-height:1.3}
+.tag{display:inline-flex;align-self:flex-start;font-size:.77rem;padding:5px 10px;border-radius:999px;background:#e8f5ef;color:#116746;font-weight:750;margin-bottom:10px}
+.tag.paid{background:#fff2dc;color:#875200}
+.card p{color:var(--muted);margin:0 0 14px;flex:1}
+.card strong{font-size:.94rem}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.actions .btn{flex:1 1 145px;font-size:.88rem;padding:10px 12px;min-height:43px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px);margin:24px 0;box-shadow:var(--shadow)}
+.panel>p{margin:8px 0 18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+label{font-weight:700;font-size:.91rem;display:block}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd7e3;border-radius:10px;margin-top:6px;font:inherit;background:#fff;color:var(--ink);min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid rgba(9,105,199,.12)}
+textarea{min-height:125px;resize:vertical}.full{grid-column:1/-1}
+.notice{background:var(--soft-blue);border:1px solid #d3e5fb;border-left:4px solid var(--blue);padding:13px 16px;border-radius:11px;color:#23415e;margin:16px 0}
+#formMessage{font-weight:650;color:var(--green);margin-bottom:0}
+#contact .btn{margin-top:4px}
+footer{background:var(--navy);color:#d8e6f5;padding:30px 18px;text-align:center;margin-top:48px}
+.hidden{display:none!important}
+@media(max-width:760px){
+  header{padding-top:16px}
+  nav{align-items:flex-start}
+  .nav-actions{width:100%;gap:12px 16px}
+  .hero{padding-top:42px;padding-bottom:48px}
+  .grid{gap:13px}
+}
+@media(max-width:560px){
+  .brand{font-size:1rem}
+  .nav-actions{display:flex;gap:10px 14px}
+  nav a{font-size:.88rem}
+  .install-btn{width:100%;margin-top:2px}
+  form{grid-template-columns:1fr;gap:13px}
+  .full{grid-column:auto}
+  .panel{border-radius:16px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%;flex-basis:auto}
+  footer{margin-top:34px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">🛠️ SOS INFORMATIQUE BOBO</div><div class="nav-actions"><a href="#services">Services</a><a href="#demande">Demander</a><a href="#contact">Contact</a><button class="btn light install-btn" id="installAppBtn" type="button">Installer l'application</button></div></nav>
+<div class="hero">
+<h1>Votre informatique, notre priorité.</h1>
+<p>Assistance, dépannage et accompagnement informatique pour les particuliers et les entreprises à Bobo-Dioulasso et à distance.</p>
+<a class="btn light" href="#demande">Demander une assistance</a>
+</div>
+</header>
+<main>
+<section id="services">
+<div class="section-head"><div><h2>Nos services</h2><div class="muted">Choisissez une prestation ou demandez un devis personnalisé.</div></div></div>
+<div class="grid" id="serviceGrid"></div>
+</section>
+<section id="demande" class="panel">
+<h2>Faire une demande</h2>
+<p class="muted">Décrivez votre besoin en quelques instants.</p>
+<div class="notice">Pour une assistance à distance, n'installez AnyDesk que lorsque notre technicien vous le demande. Ne communiquez jamais un code d'accès à un inconnu.</div>
+<form id="requestForm">
+<div><label for="requestType">Type de demande</label><select id="requestType" required><option value="Assistance">Demande d'assistance</option><option value="Devis">Demande de devis</option></select></div>
+<div><label for="service">Service concerné</label><select id="service" required></select></div>
+<div><label for="name">Nom et prénom</label><input id="name" required autocomplete="name"></div>
+<div><label for="phone">Téléphone / WhatsApp</label><input id="phone" required type="tel" autocomplete="tel"></div>
+<div class="full"><label for="audience">Vous êtes</label><select id="audience"><option>Particulier</option><option>Entreprise</option></select></div>
+<div class="full"><label for="description">Description du besoin</label><textarea id="description" required placeholder="Décrivez le problème ou la prestation souhaitée…"></textarea></div>
+<div class="full"><button class="btn" type="submit">Envoyer la demande</button></div>
+</form>
+<p id="formMessage" role="status"></p>
+</section>
+<section class="panel" id="contact">
+<h2>Assistance à distance avec AnyDesk</h2>
+<p class="muted">Le technicien vous guidera avant toute connexion. Téléchargez AnyDesk uniquement depuis son site officiel.</p>
+<div class="actions" id="contactActions"></div>
+ <a class="btn outline" href="https://anydesk.com/fr/downloads" target="_blank" rel="noopener">Télécharger AnyDesk</a>
+</section>
+</main>
+<footer><strong>SOS INFORMATIQUE BOBO</strong><br>Assistance informatique — Particuliers et entreprises</footer>
+<script id="sos-data" type="application/json">{
+ "version": 1,
+ "updated": "2026-12-03T18:29:51.894Z",
+ "whatsapp": "22676711144",
+ "phone": "22672328404",
+ "services": [
+  {
+   "name": "Diagnostic informatique",
+   "desc": "Analyse des pannes matérielles ou logicielles.",
+   "price": "Premier échange gratuit",
+   "paid": false,
+   "enabled": true
+  },
+  {
+   "name": "Dépannage Windows et logiciels",
+   "desc": "Résolution des problèmes système, installation et configuration.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Maintenance et entretien PC",
+   "desc": "Nettoyage logiciel, optimisation et maintenance préventive.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Réseaux et Wi-Fi",
+   "desc": "Installation, configuration et dépannage de réseaux informatiques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Installation et configuration",
+   "desc": "Mise en service de postes, imprimantes et périphériques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Conseils informatique entreprise",
+   "desc": "Accompagnement et évaluation de vos besoins informatiques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  }
+ ]
+}</script>
+<script>
+const SOS_CONFIG=JSON.parse(document.getElementById("sos-data").textContent);
+const services=SOS_CONFIG.services;
+const grid=document.querySelector("#serviceGrid"), serviceSelect=document.querySelector("#service");
+const escHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanNumber=s=>String(s||"").replace(/\D/g,"");
+function waOpen(message){
+ const number=cleanNumber(SOS_CONFIG.whatsapp);
+ if(!number){alert("Le numéro WhatsApp n'est pas encore configuré. Contactez le responsable du site.");return}
+ const url="https://wa.me/"+number+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank","noopener");
+}
+function serviceMessage(type,s){
+ return "Bonjour SOS INFORMATIQUE BOBO,\nJe souhaite une demande de "+type.toLowerCase()+".\nService : "+s.name+"\nMerci de me contacter pour la suite.";
+}
+services.filter(s=>s.enabled!==false).forEach((s,i)=>{
+ const option=document.createElement("option");option.value=s.name;option.textContent=s.name;serviceSelect.append(option);
+ const article=document.createElement("article");article.className="card";
+ article.innerHTML=`<span class="tag ${s.paid?"paid":""}">${s.paid?"Prestation sur devis":"Premier échange gratuit"}</span><h3>${escHTML(s.name)}</h3><p>${escHTML(s.desc)}</p><strong>${escHTML(s.price)}</strong><div class="actions"><button class="btn" data-assist="${i}">Demander une assistance</button>${s.paid?`<button class="btn outline" data-quote="${i}">Demander un devis</button>`:""}<button class="btn outline" data-wa="${i}">WhatsApp</button></div>`;
+ grid.append(article);
+});
+grid.addEventListener("click",e=>{
+ const q=e.target.closest("[data-quote]"),a=e.target.closest("[data-assist]"),w=e.target.closest("[data-wa]");
+ if(w){const s=services.filter(x=>x.enabled!==false)[Number(w.dataset.wa)];if(s)waOpen(serviceMessage("contact",s));return}
+ if(!q&&!a)return;
+ const visible=services.filter(x=>x.enabled!==false),s=visible[Number(q?q.dataset.quote:a.dataset.assist)];
+ if(!s)return;
+ serviceSelect.value=s.name;document.querySelector("#requestType").value=q?"Devis":"Assistance";
+ document.querySelector("#demande").scrollIntoView({behavior:"smooth"});
+});
+document.querySelector("#requestForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const item={type:document.querySelector("#requestType").value,service:serviceSelect.value,name:document.querySelector("#name").value.trim(),phone:document.querySelector("#phone").value.trim(),audience:document.querySelector("#audience").value,description:document.querySelector("#description").value.trim(),date:new Date().toLocaleString("fr-FR")};
+ const message="Bonjour SOS INFORMATIQUE BOBO,\n\nType : "+item.type+"\nService : "+item.service+"\nNom : "+item.name+"\nTéléphone : "+item.phone+"\nProfil : "+item.audience+"\nDescription : "+item.description+"\nDate : "+item.date;
+ waOpen(message);
+ document.querySelector("#formMessage").textContent="WhatsApp va s'ouvrir avec votre demande. Vérifiez le message puis appuyez sur Envoyer.";
+});
+const contactActions=document.querySelector("#contactActions");
+if(contactActions){
+ const wa=cleanNumber(SOS_CONFIG.whatsapp),phone=String(SOS_CONFIG.phone||"").replace(/[^\d+]/g,"");
+ contactActions.innerHTML=(wa?'<a class="btn" href="https://wa.me/'+wa+'" target="_blank" rel="noopener">Contacter sur WhatsApp</a>':'')+(phone?'<a class="btn outline" href="tel:'+escHTML(phone)+'">Appeler directement</a>':'');
+}
+// Installation PWA : le bouton est visible tant que l'application n'est pas installée.
+let deferredInstallPrompt = null;
+const installButton = document.querySelector("#installAppBtn");
+function isRunningAsInstalledApp(){
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.matchMedia("(display-mode: fullscreen)").matches ||
+         window.navigator.standalone === true;
+}
+function hideInstallButton(){ if(installButton) installButton.classList.add("hidden"); }
+if(isRunningAsInstalledApp()) hideInstallButton();
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if(installButton && !isRunningAsInstalledApp()) installButton.classList.remove("hidden");
+});
+if(installButton){
+  installButton.addEventListener("click", async () => {
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    } else {
+      alert("Pour installer SOS INFORMATIQUE BOBO : ouvrez le menu de votre navigateur puis choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+    }
+  });
+}
+window.addEventListener("appinstalled", () => {
+  hideInstallButton();
+  deferredInstallPrompt = null;
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
