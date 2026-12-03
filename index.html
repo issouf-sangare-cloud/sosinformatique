@@ -238,6 +238,16 @@ window.addEventListener("appinstalled", () => {
   hideInstallButton();
   deferredInstallPrompt = null;
 });
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+    .then(registration => registration.update())
+    .catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!sessionStorage.getItem("sos-sw-reloaded")) {
+      sessionStorage.setItem("sos-sw-reloaded", "1");
+      location.reload();
+    }
+  });
+}
 </script>
 </body></html>
