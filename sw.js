@@ -1,11 +1,10 @@
 // Service worker — SOS INFORMATIQUE BOBO
 // Incrémente VERSION à chaque mise à jour du site pour forcer le rafraîchissement du cache.
-const VERSION = "v1";
+const VERSION = "v3";
 const CACHE = "sos-info-bobo-" + VERSION;
 const CORE = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-192.png",
@@ -36,6 +35,12 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // Manifeste : toujours depuis le réseau, jamais depuis le cache.
+  if (url.pathname.endsWith(".webmanifest")) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
 
   // Pages : réseau d'abord (contenu toujours à jour), cache en secours hors ligne.
   if (req.mode === "navigate" || req.destination === "document") {
