@@ -116,7 +116,56 @@ footer{background:var(--navy);color:#d8e6f5;padding:30px 18px;text-align:center;
 </section>
 </main>
 <footer><strong>SOS INFORMATIQUE BOBO</strong><br>Assistance informatique — Particuliers et entreprises</footer>
-<script id="sos-data" type="application/json">{"version":1,"whatsapp":"","phone":"","services":[{"name":"Diagnostic informatique","desc":"Analyse des pannes matérielles ou logicielles.","price":"Premier échange gratuit","paid":false,"enabled":true},{"name":"Dépannage Windows et logiciels","desc":"Résolution des problèmes système, installation et configuration.","price":"Sur devis","paid":true,"enabled":true},{"name":"Maintenance et entretien PC","desc":"Nettoyage logiciel, optimisation et maintenance préventive.","price":"Sur devis","paid":true,"enabled":true},{"name":"Réseaux et Wi-Fi","desc":"Installation, configuration et dépannage de réseaux informatiques.","price":"Sur devis","paid":true,"enabled":true},{"name":"Installation et configuration","desc":"Mise en service de postes, imprimantes et périphériques.","price":"Sur devis","paid":true,"enabled":true},{"name":"Conseil informatique entreprise","desc":"Accompagnement et évaluation de vos besoins informatiques.","price":"Sur devis","paid":true,"enabled":true}]}</script>
+<script id="sos-data" type="application/json">{
+ "version": 1,
+ "updated": "2026-12-03T17:25:25.932Z",
+ "whatsapp": "22676711144",
+ "phone": "22672328404",
+ "services": [
+  {
+   "name": "Diagnostic informatique",
+   "desc": "Analyse des pannes matérielles ou logicielles.",
+   "price": "Premier échange gratuit",
+   "paid": false,
+   "enabled": true
+  },
+  {
+   "name": "Dépannage Windows et logiciels",
+   "desc": "Résolution des problèmes système, installation et configuration.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Maintenance et entretien PC",
+   "desc": "Nettoyage logiciel, optimisation et maintenance préventive.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Réseaux et Wi-Fi",
+   "desc": "Installation, configuration et dépannage de réseaux informatiques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Installation et configuration",
+   "desc": "Mise en service de postes, imprimantes et périphériques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  },
+  {
+   "name": "Conseil informatique entreprise",
+   "desc": "Accompagnement et évaluation de vos besoins informatiques.",
+   "price": "Sur devis",
+   "paid": true,
+   "enabled": true
+  }
+ ]
+}</script>
 <script>
 const SOS_CONFIG=JSON.parse(document.getElementById("sos-data").textContent);
 const services=SOS_CONFIG.services;
