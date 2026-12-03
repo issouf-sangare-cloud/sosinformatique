@@ -1,75 +1,67 @@
-/* SOS INFORMATIQUE BOBO — cache versionné et actualisation fiable */
-const CACHE = "sos-bobo-v6";
-const PRECACHE = [
+// Service worker — SOS INFORMATIQUE BOBO
+// Incrémente VERSION à chaque mise à jour du site pour forcer le rafraîchissement du cache.
+const VERSION = "v1";
+const CACHE = "sos-info-bobo-" + VERSION;
+const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
+  "./icons/favicon-32.png",
+  "./icons/favicon-48.png"
 ];
 
-self.addEventListener("install", event => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(PRECACHE))
+      .then((cache) => Promise.all(CORE.map((url) => cache.add(url).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", event => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key.startsWith("sos-bobo-") && key !== CACHE)
-          .map(key => caches.delete(key))
-      ))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("sos-info-bobo-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isPage = request.mode === "navigate" ||
-    url.pathname.endsWith("/index.html") ||
-    url.pathname.endsWith("/");
-
-  if (isPage) {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request, { cache: "no-store" });
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE);
-          await cache.put(request, response.clone());
-          if (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html")) {
-            await cache.put("./index.html", response.clone());
-          }
-        }
-        return response;
-      } catch (error) {
-        return (await caches.match(request)) ||
-          (await caches.match("./index.html")) ||
-          Response.error();
-      }
-    })());
+  // Pages : réseau d'abord (contenu toujours à jour), cache en secours hors ligne.
+  if (req.mode === "navigate" || req.destination === "document") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put("./index.html", copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+    );
     return;
   }
 
-  event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      return Response.error();
-    }
-  })());
+  // Icônes, manifeste, autres fichiers : cache d'abord, puis réseau.
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      });
+    })
+  );
 });
